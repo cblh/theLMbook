@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thelmbook"
+version = "0.0.1"
+description = "Code samples for The Hundred-Page Language Models Book by Andriy Burkov"
+readme = "README.md"
+authors = [
+  { name = "Andriy Burkov" }
+]
+requires-python = ">=3.9"
+dependencies = [
+  "jupyter",
+  "nbformat",
+  "numpy>=1.26.0",
+  "matplotlib>=3.7.0",
+]
+
+[project.optional-dependencies]
+# 可选 extras：如果你说的 uv 是 uvicorn / uvloop，可以通过 pip install .[uv] 来安装
+uv = [
+  "uvicorn>=0.20.0",
+  "uvloop>=0.17.0"
+]
+# 其它常用可选项
+ml = [
+  "torch>=1.13; platform_system != 'Windows'",
+  "scikit-learn"
+]
+
+[project.urls]
+"Repository" = "https://github.com/aburkov/theLMbook"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["*"]
